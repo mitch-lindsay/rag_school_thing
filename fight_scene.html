@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epic Fight Scene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 30%, #87CEEB 60%, #FFB6C1 100%);
+            font-family: 'Arial Black', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: sky-shift 20s ease-in-out infinite;
+        }
+
+        @keyframes sky-shift {
+            0%, 100% { background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 30%, #87CEEB 60%, #FFB6C1 100%); }
+            50% { background: linear-gradient(180deg, #4A90E2 0%, #87CEEB 30%, #B0E0E6 60%, #FFD700 100%); }
+        }
+
+        .arena {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+            animation: cloud-float 30s linear infinite;
+        }
+
+        @keyframes cloud-float {
+            0% { transform: translateX(-200px); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        .ground {
+            position: absolute;
+            bottom: -100px;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(180deg, transparent, rgba(34, 139, 34, 0.3));
+            opacity: 0.3;
+        }
+
+        .fighter {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            transition: none;
+            pointer-events: none;
+        }
+
+        .head {
+            width: 40px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffcc80, #ffb74d);
+            border-radius: 50% 50% 45% 45%;
+            position: absolute;
+            top: 0;
+            left: 20px;
+            border: 2px solid #ff9800;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .eye {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border: 2px solid #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 12px;
+        }
+
+        .eye::after {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            left: 2px;
+            top: 2px;
+        }
+
+        .eye-left {
+            left: 8px;
+        }
+
+        .eye-right {
+            right: 8px;
+        }
+
+        .nose {
+            width: 0;
+            height: 0;
+            border-left: 3px solid transparent;
+            border-right: 3px solid transparent;
+            border-bottom: 5px solid #ff9800;
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mouth {
+            width: 12px;
+            height: 6px;
+            border: 2px solid #333;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .aura {
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            width: 100px;
+            height: 160px;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .aura-1 {
+            background: radial-gradient(ellipse, rgba(33, 150, 243, 0.6), rgba(33, 150, 243, 0.3), transparent);
+        }
+
+        .aura-2 {
+            background: radial-gradient(ellipse, rgba(244, 67, 54, 0.6), rgba(244, 67, 54, 0.3), transparent);
+        }
+
+        @keyframes aura-pulse {
+            0%, 100% { 
+                opacity: 0.7; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.2);
+            }
+        }
+
+        .body {
+            width: 45px;
+            height: 55px;
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            position: absolute;
+            top: 42px;
+            left: 17px;
+            border-radius: 12px 12px 8px 8px;
+            border: 2px solid #0d47a1;
+        }
+
+        .fighter-2 .body {
+            background: linear-gradient(135deg, #f44336, #c62828);
+            border-color: #b71c1c;
+        }
+
+        /* ARMS WITH REALISTIC JOINTS */
+        .shoulder {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffcc80;
+            border: 2px solid #ff9800;
+            border-radius: 50%;
+            top: 45px;
+        }
+
+        .shoulder-left {
+            left: 3px;
+        }
+
+        .shoulder-right {
+            right: 3px;
+        }
+
+        .upper-arm {
+            width: 12px;
+            height: 35px;
+            background: linear-gradient(180deg, #ffcc80, #ffb74d);
+            border: 2px solid #ff9800;
+            border-radius: 6px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: top center;
+        }
+
+        .elbow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffb74d;
+            border: 2px solid #ff9800;
+            border-radius: 50%;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .forearm {
+            width: 11px;
+            height: 32px;
+            background: linear-gradient(180deg, #ffb74d, #ff9800);
+            border: 2px solid #ff9800;
+            border-radius: 5px;
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: top center;
+        }
+
+        .hand {
+            width: 12px;
+            height: 14px;
+            background: #ffcc80;
+            border: 2px solid #ff9800;
+            border-radius: 40% 40% 50% 50%;
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* LEGS WITH REALISTIC JOINTS */
+        .hip {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ffcc80;
+            border: 2px solid #ff9800;
+            border-radius: 50%;
+            top: 95px;
+        }
+
+        .hip-left {
+            left: 15px;
+        }
+
+        .hip-right {
+            right: 15px;
+        }
+
+        .upper-leg {
+            width: 14px;
+            height: 38px;
+            background: linear-gradient(180deg, #1976d2, #0d47a1);
+            border: 2px solid #0d47a1;
+            border-radius: 7px;
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: top center;
+        }
+
+        .fighter-2 .upper-leg {
+            background: linear-gradient(180deg, #c62828, #b71c1c);
+            border-color: #b71c1c;
+        }
+
+        .knee {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: #ffb74d;
+            border: 2px solid #ff9800;
+            border-radius: 50%;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .lower-leg {
+            width: 13px;
+            height: 35px;
+            background: linear-gradient(180deg, #0d47a1, #01579b);
+            border: 2px solid #01579b;
+            border-radius: 6px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: top center;
+        }
+
+        .fighter-2 .lower-leg {
+            background: linear-gradient(180deg, #b71c1c, #8b0000);
+            border-color: #8b0000;
+        }
+
+        .foot {
+            width: 18px;
+            height: 10px;
+            background: #ffcc80;
+            border: 2px solid #ff9800;
+            border-radius: 40% 40% 30% 30%;
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-70%);
+        }
+
+        .impact {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 0, 0.8), rgba(255, 152, 0, 0.4), transparent);
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        .energy-wave {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 5px solid;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
+        }
+
+        .power-charge {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(100, 200, 255, 0.6), transparent);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .speed-lines {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            opacity: 0;
+        }
+
+        /* Realistic punch animation - shoulder rotation */
+        @keyframes punch-shoulder {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(45deg); }
+        }
+
+        @keyframes punch-elbow {
+            0%, 100% { transform: rotate(0deg) translateX(-50%); }
+            30% { transform: rotate(-90deg) translateX(-50%); }
+            50% { transform: rotate(-110deg) translateX(-50%); }
+            70% { transform: rotate(-90deg) translateX(-50%); }
+        }
+
+        /* Realistic kick animation - hip and knee */
+        @keyframes kick-hip {
+            0%, 100% { transform: rotate(0deg) translateX(-50%); }
+            40% { transform: rotate(45deg) translateX(-50%); }
+            60% { transform: rotate(50deg) translateX(-50%); }
+        }
+
+        @keyframes kick-knee {
+            0%, 100% { transform: rotate(0deg) translateX(-50%); }
+            30% { transform: rotate(-80deg) translateX(-50%); }
+            50% { transform: rotate(0deg) translateX(-50%); }
+            70% { transform: rotate(-30deg) translateX(-50%); }
+        }
+
+        /* Block animation */
+        @keyframes block-arms {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-90deg); }
+        }
+
+        @keyframes dodge {
+            0%, 100% { 
+                transform: translateY(0) scaleX(-1); 
+                opacity: 1;
+            }
+            25% { 
+                transform: translateY(-80px) translateX(-50px) scaleX(-1); 
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateY(-100px) scaleX(-1); 
+                opacity: 0.3;
+            }
+            75% { 
+                transform: translateY(-80px) translateX(50px) scaleX(-1); 
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes teleport-vanish {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.3); }
+        }
+
+        @keyframes teleport-appear {
+            0% { opacity: 0; transform: scale(0.3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes block {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-20px); }
+        }
+
+        @keyframes impact-burst {
+            0% { 
+                opacity: 1; 
+                transform: scale(0.5);
+            }
+            100% { 
+                opacity: 0; 
+                transform: scale(2);
+            }
+        }
+
+        @keyframes energy-pulse {
+            0% { 
+                opacity: 1; 
+                transform: scale(0);
+            }
+            100% { 
+                opacity: 0; 
+                transform: scale(3);
+            }
+        }
+
+        @keyframes power-up {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0.5);
+            }
+            50% { 
+                opacity: 0.8; 
+                transform: scale(1.5);
+            }
+        }
+
+        @keyframes speed-line {
+            0% { 
+                opacity: 0; 
+                transform: translateX(-100%);
+            }
+            50% { 
+                opacity: 1;
+            }
+            100% { 
+                opacity: 0; 
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-5px, 5px); }
+            50% { transform: translate(5px, -5px); }
+            75% { transform: translate(-5px, -5px); }
+        }
+
+        .score {
+            position: absolute;
+            top: 30px;
+            font-size: 36px;
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                         0 0 20px rgba(255, 255, 255, 0.6);
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        .score-1 {
+            left: 50px;
+            color: #2196f3;
+        }
+
+        .score-2 {
+            right: 50px;
+            color: #f44336;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            z-index: 100;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .controls-1 {
+            left: 30px;
+        }
+
+        .controls-2 {
+            right: 30px;
+        }
+
+        .controls h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .controls-1 h3 {
+            color: #2196f3;
+        }
+
+        .controls-2 h3 {
+            color: #f44336;
+        }
+
+        .controls p {
+            margin: 5px 0;
+            font-family: monospace;
+        }
+
+        .energy-bar {
+            position: absolute;
+            top: 80px;
+            width: 150px;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid white;
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .energy-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .energy-bar-1 {
+            left: 50px;
+        }
+
+        .energy-bar-1 .energy-fill {
+            background: linear-gradient(90deg, #2196f3, #00bcd4);
+        }
+
+        .energy-bar-2 {
+            right: 50px;
+        }
+
+        .energy-bar-2 .energy-fill {
+            background: linear-gradient(90deg, #f44336, #ff9800);
+        }
+
+        .timer {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        .fight-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            color: white;
+            text-shadow: 
+                0 0 20px rgba(255, 255, 0, 1),
+                0 0 40px rgba(255, 152, 0, 0.8),
+                0 0 60px rgba(255, 87, 34, 0.6);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fight-intro {
+            0% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0);
+            }
+            50% { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+            100% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .combo-text {
+            position: absolute;
+            font-size: 48px;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        @keyframes combo-popup {
+            0% { 
+                opacity: 0; 
+                transform: translateY(0) scale(0.5);
+            }
+            50% { 
+                opacity: 1; 
+                transform: translateY(-50px) scale(1.2);
+            }
+            100% { 
+                opacity: 0; 
+                transform: translateY(-100px) scale(1);
+            }
+        }
+
+        .energy-beam {
+            position: absolute;
+            height: 20px;
+            background: linear-gradient(90deg, transparent, #ffeb3b, #ffc107, transparent);
+            border-radius: 10px;
+            opacity: 0;
+            transform-origin: left center;
+            box-shadow: 0 0 30px #ffc107, 0 0 60px #ff9800;
+            pointer-events: none;
+        }
+
+        @keyframes beam-fire {
+            0% {
+                opacity: 0;
+                width: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+                width: 800px;
+            }
+            100% {
+                opacity: 0;
+                width: 800px;
+            }
+        }
+
+        .ki-blast {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffeb3b, #ff9800);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 30px #ffc107, 0 0 60px #ff9800;
+            pointer-events: none;
+        }
+
+        @keyframes ki-blast-fly {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(600px) scale(1.5);
+            }
+        }
+
+        .sun-glow {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 235, 59, 0.6), rgba(255, 193, 7, 0.3), transparent);
+            border-radius: 50%;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <div class="arena" id="arena">
+        <div class="sun-glow"></div>
+        <div class="fight-text" id="fightText">FIGHT!</div>
+        
+        <div class="score score-1" id="score1">0</div>
+        <div class="score score-2" id="score2">0</div>
+        <div class="timer" id="timer">60</div>
+        
+        <div class="energy-bar energy-bar-1">
+            <div class="energy-fill" id="energy1" style="width: 100%"></div>
+        </div>
+        <div class="energy-bar energy-bar-2">
+            <div class="energy-fill" id="energy2" style="width: 100%"></div>
+        </div>
+        
+        <div class="controls controls-1">
+            <h3>PLAYER 1</h3>
+            <p>W A S D - Move</p>
+            <p>F - Punch</p>
+            <p>G - Kick</p>
+            <p>H - Energy Blast</p>
+        </div>
+        
+        <div class="controls controls-2">
+            <h3>PLAYER 2</h3>
+            <p>Arrow Keys - Move</p>
+            <p>J - Punch</p>
+            <p>K - Kick</p>
+            <p>L - Energy Blast</p>
+        </div>
+
+        <div class="fighter fighter-1" id="fighter1">
+            <div class="aura aura-1"></div>
+            <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="body"></div>
+            
+            <div class="shoulder shoulder-left">
+                <div class="upper-arm">
+                    <div class="elbow">
+                        <div class="forearm">
+                            <div class="hand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shoulder shoulder-right">
+                <div class="upper-arm">
+                    <div class="elbow">
+                        <div class="forearm">
+                            <div class="hand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hip hip-left">
+                <div class="upper-leg">
+                    <div class="knee">
+                        <div class="lower-leg">
+                            <div class="foot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hip hip-right">
+                <div class="upper-leg">
+                    <div class="knee">
+                        <div class="lower-leg">
+                            <div class="foot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fighter fighter-2" id="fighter2">
+            <div class="aura aura-2"></div>
+            <div class="head">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="body"></div>
+            
+            <div class="shoulder shoulder-left">
+                <div class="upper-arm">
+                    <div class="elbow">
+                        <div class="forearm">
+                            <div class="hand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="shoulder shoulder-right">
+                <div class="upper-arm">
+                    <div class="elbow">
+                        <div class="forearm">
+                            <div class="hand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hip hip-left">
+                <div class="upper-leg">
+                    <div class="knee">
+                        <div class="lower-leg">
+                            <div class="foot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hip hip-right">
+                <div class="upper-leg">
+                    <div class="knee">
+                        <div class="lower-leg">
+                            <div class="foot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ground"></div>
+    </div>
+
+    <script>
+        // ===== PROCEDURAL ANIMATION SYSTEM =====
+        
+        const arena = document.getElementById('arena');
+        const fighter1 = document.getElementById('fighter1');
+        const fighter2 = document.getElementById('fighter2');
+        const fightText = document.getElementById('fightText');
+        const score1El = document.getElementById('score1');
+        const score2El = document.getElementById('score2');
+        const energy1El = document.getElementById('energy1');
+        const energy2El = document.getElementById('energy2');
+        const timerEl = document.getElementById('timer');
+        
+        // Keyboard input state
+        const keys = {};
+        
+        // Player control mappings
+        const controls = {
+            player1: {
+                up: 'w',
+                down: 's',
+                left: 'a',
+                right: 'd',
+                punch: 'f',
+                kick: 'g',
+                energy: 'h'
+            },
+            player2: {
+                up: 'ArrowUp',
+                down: 'ArrowDown',
+                left: 'ArrowLeft',
+                right: 'ArrowRight',
+                punch: 'j',
+                kick: 'k',
+                energy: 'l'
+            }
+        };
+        
+        // Keyboard event listeners
+        window.addEventListener('keydown', (e) => {
+            keys[e.key.toLowerCase()] = true;
+            keys[e.key] = true; // For arrow keys
+        });
+        
+        window.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+            keys[e.key] = false; // For arrow keys
+        });
+        
+        // Create clouds procedurally
+        function createCloud(top, left, width, height, delay) {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud';
+            cloud.style.top = top + '%';
+            cloud.style.left = left + '%';
+            cloud.style.width = width + 'px';
+            cloud.style.height = height + 'px';
+            cloud.style.animationDelay = delay + 's';
+            cloud.style.animationDuration = (20 + Math.random() * 20) + 's';
+            
+            const puff1 = document.createElement('div');
+            puff1.style.position = 'absolute';
+            puff1.style.background = 'white';
+            puff1.style.width = width * 0.6 + 'px';
+            puff1.style.height = height * 0.8 + 'px';
+            puff1.style.borderRadius = '100px';
+            puff1.style.left = width * 0.2 + 'px';
+            puff1.style.top = '-' + height * 0.2 + 'px';
+            cloud.appendChild(puff1);
+            
+            const puff2 = document.createElement('div');
+            puff2.style.position = 'absolute';
+            puff2.style.background = 'white';
+            puff2.style.width = width * 0.7 + 'px';
+            puff2.style.height = height * 0.7 + 'px';
+            puff2.style.borderRadius = '100px';
+            puff2.style.right = '0';
+            puff2.style.top = '-' + height * 0.1 + 'px';
+            cloud.appendChild(puff2);
+            
+            arena.appendChild(cloud);
+        }
+        
+        for (let i = 0; i < 8; i++) {
+            createCloud(
+                Math.random() * 80 + 10,
+                Math.random() * 80,
+                180 + Math.random() * 40,
+                50 + Math.random() * 20,
+                Math.random() * 20
+            );
+        }
+        
+        // Fighter state objects with physics
+        const fighterState = {
+            fighter1: {
+                element: fighter1,
+                aura: fighter1.querySelector('.aura'),
+                x: window.innerWidth * 0.2,
+                y: window.innerHeight * 0.4,
+                vx: 0,
+                vy: 0,
+                energy: 100,
+                charging: false,
+                attacking: false,
+                dodging: false,
+                attackCooldown: 0,
+                score: 0,
+                color: '#2196f3',
+                targetX: window.innerWidth * 0.2,
+                targetY: window.innerHeight * 0.4,
+                hoverOffset: 0,
+                side: 1 // left side
+            },
+            fighter2: {
+                element: fighter2,
+                aura: fighter2.querySelector('.aura'),
+                x: window.innerWidth * 0.8,
+                y: window.innerHeight * 0.4,
+                vx: 0,
+                vy: 0,
+                energy: 100,
+                charging: false,
+                attacking: false,
+                dodging: false,
+                attackCooldown: 0,
+                score: 0,
+                color: '#f44336',
+                targetX: window.innerWidth * 0.8,
+                targetY: window.innerHeight * 0.4,
+                hoverOffset: 0,
+                side: -1 // right side
+            }
+        };
+        
+        let gameTime = 0;
+        let lastTime = performance.now();
+        const particles = [];
+        let combo = 0;
+        let lastAttacker = null;
+        let gameOver = false;
+
+        // ===== UTILITY FUNCTIONS =====
+        
+        function easeOutQuad(t) {
+            return t * (2 - t);
+        }
+        
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        
+        function lerp(a, b, t) {
+            return a + (b - a) * t;
+        }
+        
+        function distance(x1, y1, x2, y2) {
+            return Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2);
+        }
+        
+        // ===== PARTICLE SYSTEM =====
+        
+        class Particle {
+            constructor(x, y, vx, vy, color, size, life) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.size = size;
+                this.life = life;
+                this.maxLife = life;
+                this.element = document.createElement('div');
+                this.element.style.position = 'absolute';
+                this.element.style.borderRadius = '50%';
+                this.element.style.pointerEvents = 'none';
+                this.element.style.background = color;
+                this.element.style.boxShadow = `0 0 ${size}px ${color}`;
+                arena.appendChild(this.element);
+            }
+            
+            update(dt) {
+                this.x += this.vx * dt * 60;
+                this.y += this.vy * dt * 60;
+                this.vy += 0.5 * dt * 60; // gravity
+                this.life -= dt;
+                
+                const alpha = this.life / this.maxLife;
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+                this.element.style.width = this.size + 'px';
+                this.element.style.height = this.size + 'px';
+                this.element.style.opacity = alpha;
+                
+                return this.life > 0;
+            }
+            
+            destroy() {
+                this.element.remove();
+            }
+        }
+        
+        function spawnParticles(x, y, color, count = 10) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+                const speed = 2 + Math.random() * 3;
+                particles.push(new Particle(
+                    x, y,
+                    Math.cos(angle) * speed,
+                    Math.sin(angle) * speed,
+                    color,
+                    5 + Math.random() * 10,
+                    0.5 + Math.random() * 0.5
+                ));
+            }
+        }
+        
+        // Intro animation
+        fightText.style.animation = 'fight-intro 2s ease-out';
+        
+        // ===== VISUAL EFFECTS =====
+        
+        function createImpact(x, y, color = '#ffeb3b') {
+            const impact = document.createElement('div');
+            impact.className = 'impact';
+            impact.style.left = x + 'px';
+            impact.style.top = y + 'px';
+            impact.style.background = `radial-gradient(circle, ${color}, rgba(255, 152, 0, 0.4), transparent)`;
+            impact.style.animation = 'impact-burst 0.4s ease-out';
+            arena.appendChild(impact);
+            spawnParticles(x, y, color, 15);
+            setTimeout(() => impact.remove(), 400);
+        }
+
+        function createEnergyWave(x, y, color) {
+            const wave = document.createElement('div');
+            wave.className = 'energy-wave';
+            wave.style.left = (x - 75) + 'px';
+            wave.style.top = (y - 75) + 'px';
+            wave.style.borderColor = color;
+            wave.style.animation = 'energy-pulse 0.6s ease-out';
+            arena.appendChild(wave);
+            setTimeout(() => wave.remove(), 600);
+        }
+
+        function createSpeedLines(y) {
+            const line = document.createElement('div');
+            line.className = 'speed-lines';
+            line.style.top = y + 'px';
+            line.style.animation = 'speed-line 0.3s ease-out';
+            arena.appendChild(line);
+            setTimeout(() => line.remove(), 300);
+        }
+
+        function showComboText(text, x, y, color) {
+            const comboText = document.createElement('div');
+            comboText.className = 'combo-text';
+            comboText.textContent = text;
+            comboText.style.left = x + 'px';
+            comboText.style.top = y + 'px';
+            comboText.style.color = color;
+            comboText.style.textShadow = `0 0 10px ${color}`;
+            comboText.style.animation = 'combo-popup 1s ease-out';
+            arena.appendChild(comboText);
+            setTimeout(() => comboText.remove(), 1000);
+        }
+
+        function shakeScreen(intensity = 1) {
+            arena.style.animation = 'shake 0.3s ease-in-out';
+            setTimeout(() => {
+                arena.style.animation = '';
+            }, 300);
+        }
+
+        // ===== PROCEDURAL ATTACK FUNCTIONS WITH REALISTIC JOINTS =====
+        
+        function performAttack(attackerKey, defenderKey, attackType) {
+            const attacker = fighterState[attackerKey];
+            const defender = fighterState[defenderKey];
+            
+            if (attacker.attacking || attacker.attackCooldown > 0) return;
+            
+            attacker.attacking = true;
+            attacker.attackCooldown = 1.0;
+            
+            const dist = distance(attacker.x, attacker.y, defender.x, defender.y);
+            const impactX = (attacker.x + defender.x) / 2;
+            const impactY = (attacker.y + defender.y) / 2;
+            
+            // Visual attack based on type with realistic joint movements
+            if (attackType === 'punch') {
+                // Choose random arm
+                const shoulderClass = Math.random() > 0.5 ? '.shoulder-left' : '.shoulder-right';
+                const shoulder = attacker.element.querySelector(shoulderClass);
+                const upperArm = shoulder.querySelector('.upper-arm');
+                const forearm = shoulder.querySelector('.forearm');
+                
+                // Animate shoulder, elbow extension
+                shoulder.style.animation = 'punch-shoulder 0.4s ease-in-out';
+                forearm.style.animation = 'punch-elbow 0.4s ease-in-out';
+                
+                setTimeout(() => {
+                    shoulder.style.animation = '';
+                    forearm.style.animation = '';
+                }, 400);
+                
+                setTimeout(() => {
+                    createImpact(impactX, impactY, '#ffeb3b');
+                    createEnergyWave(impactX, impactY, '#ff9800');
+                    createSpeedLines(impactY);
+                }, 200);
+                
+                attacker.score += 1;
+                
+            } else if (attackType === 'kick') {
+                // Kick with right leg
+                const hip = attacker.element.querySelector('.hip-right');
+                const upperLeg = hip.querySelector('.upper-leg');
+                const lowerLeg = hip.querySelector('.lower-leg');
+                
+                // Animate hip rotation and knee extension
+                upperLeg.style.animation = 'kick-hip 0.5s ease-in-out';
+                lowerLeg.style.animation = 'kick-knee 0.5s ease-in-out';
+                
+                setTimeout(() => {
+                    upperLeg.style.animation = '';
+                    lowerLeg.style.animation = '';
+                }, 500);
+                
+                setTimeout(() => {
+                    createImpact(impactX, impactY, '#00bcd4');
+                    createEnergyWave(impactX, impactY, '#0097a7');
+                    showComboText('POWERFUL!', impactX - 70, impactY - 80, '#00bcd4');
+                }, 250);
+                
+                attacker.score += 2;
+                
+                // Knockback
+                defender.vx = attacker.side * 5;
+                
+            } else if (attackType === 'energy') {
+                // Power-up pose - both arms charging
+                const shoulderLeft = attacker.element.querySelector('.shoulder-left');
+                const shoulderRight = attacker.element.querySelector('.shoulder-right');
+                const forearmL = shoulderLeft.querySelector('.forearm');
+                const forearmR = shoulderRight.querySelector('.forearm');
+                
+                forearmL.style.animation = 'punch-elbow 0.8s ease-in-out';
+                forearmR.style.animation = 'punch-elbow 0.8s ease-in-out';
+                
+                setTimeout(() => {
+                    forearmL.style.animation = '';
+                    forearmR.style.animation = '';
+                }, 800);
+                
+                // Energy beam
+                const beam = document.createElement('div');
+                beam.className = 'energy-beam';
+                beam.style.left = attacker.x + 'px';
+                beam.style.top = attacker.y + 'px';
+                beam.style.animation = 'beam-fire 1s ease-out';
+                if (attacker.side < 0) beam.style.transform = 'scaleX(-1)';
+                arena.appendChild(beam);
+                setTimeout(() => beam.remove(), 1000);
+                
+                attacker.aura.style.animation = 'aura-pulse 0.5s ease-in-out 3';
+                attacker.aura.style.opacity = '1';
+                setTimeout(() => {
+                    attacker.aura.style.animation = '';
+                    attacker.aura.style.opacity = '0';
+                }, 1500);
+                
+                setTimeout(() => {
+                    createImpact(impactX, impactY, attacker.color);
+                    showComboText('KAMEHAMEHA!', impactX - 120, impactY - 80, attacker.color);
+                    shakeScreen(2);
+                }, 500);
+                
+                attacker.score += 3;
+                attacker.energy -= 30;
+            }
+            
+            // Update combo
+            if (lastAttacker === attackerKey) {
+                combo++;
+                if (combo >= 3) {
+                    showComboText(`${combo}X COMBO!`, impactX - 80, impactY - 100, '#ffeb3b');
+                }
+            } else {
+                combo = 1;
+                lastAttacker = attackerKey;
+            }
+            
+            shakeScreen();
+            
+            // Update scores
+            score1El.textContent = fighterState.fighter1.score;
+            score2El.textContent = fighterState.fighter2.score;
+            
+            setTimeout(() => {
+                attacker.attacking = false;
+            }, 500);
+        }
+        
+        function performDodge(fighterKey) {
+            const fighter = fighterState[fighterKey];
+            if (fighter.dodging) return;
+            
+            fighter.dodging = true;
+            fighter.vy = -8;
+            fighter.vx = (Math.random() - 0.5) * 10;
+            
+            showComboText('DODGE!', fighter.x, fighter.y - 80, '#4caf50');
+            
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createSpeedLines(fighter.y + i * 20);
+                    spawnParticles(fighter.x, fighter.y, fighter.color, 5);
+                }, i * 100);
+            }
+            
+            setTimeout(() => {
+                fighter.dodging = false;
+            }, 600);
+        }
+
+        // ===== PLAYER INPUT HANDLING =====
+        
+        function handlePlayerInput(fighterKey, playerNum) {
+            if (gameOver) return; // Don't allow input during game over
+            
+            const fighter = fighterState[fighterKey];
+            const opponentKey = fighterKey === 'fighter1' ? 'fighter2' : 'fighter1';
+            const ctrl = playerNum === 1 ? controls.player1 : controls.player2;
+            
+            const moveSpeed = 5;
+            
+            // Movement
+            if (keys[ctrl.up]) {
+                fighter.targetY -= moveSpeed;
+            }
+            if (keys[ctrl.down]) {
+                fighter.targetY += moveSpeed;
+            }
+            if (keys[ctrl.left]) {
+                fighter.targetX -= moveSpeed;
+            }
+            if (keys[ctrl.right]) {
+                fighter.targetX += moveSpeed;
+            }
+            
+            // Clamp target position to screen bounds
+            fighter.targetX = Math.max(100, Math.min(window.innerWidth - 100, fighter.targetX));
+            fighter.targetY = Math.max(100, Math.min(window.innerHeight - 200, fighter.targetY));
+            
+            // Attacks
+            if (keys[ctrl.punch]) {
+                keys[ctrl.punch] = false; // Prevent holding
+                performAttack(fighterKey, opponentKey, 'punch');
+            }
+            if (keys[ctrl.kick]) {
+                keys[ctrl.kick] = false; // Prevent holding
+                performAttack(fighterKey, opponentKey, 'kick');
+            }
+            if (keys[ctrl.energy]) {
+                keys[ctrl.energy] = false; // Prevent holding
+                if (fighter.energy >= 30) {
+                    performAttack(fighterKey, opponentKey, 'energy');
+                } else {
+                    showComboText('NOT ENOUGH ENERGY!', fighter.x - 80, fighter.y - 50, '#ff0000');
+                }
+            }
+        }
+        
+        // ===== PHYSICS UPDATE WITH REALISTIC BODY MECHANICS =====
+        
+        function updateFighter(fighterKey, dt) {
+            const fighter = fighterState[fighterKey];
+            
+            // Energy regeneration
+            fighter.energy = Math.min(100, fighter.energy + dt * 10);
+            
+            // Cooldown
+            if (fighter.attackCooldown > 0) {
+                fighter.attackCooldown -= dt;
+            }
+            
+            // Movement towards target (procedural hovering)
+            const dx = fighter.targetX - fighter.x;
+            const dy = fighter.targetY - fighter.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            
+            const isMoving = dist > 5;
+            
+            if (isMoving) {
+                const moveSpeed = 150 * dt;
+                fighter.vx += (dx / dist) * moveSpeed * 0.5;
+                fighter.vy += (dy / dist) * moveSpeed * 0.5;
+            }
+            
+            // Apply velocity with damping
+            fighter.x += fighter.vx;
+            fighter.y += fighter.vy;
+            fighter.vx *= 0.9;
+            fighter.vy *= 0.9;
+            
+            // Procedural hover effect using sine wave
+            fighter.hoverOffset = Math.sin(gameTime * 2 + (fighterKey === 'fighter1' ? 0 : Math.PI)) * 20;
+            
+            // Boundaries
+            fighter.x = Math.max(100, Math.min(window.innerWidth - 100, fighter.x));
+            fighter.y = Math.max(100, Math.min(window.innerHeight - 200, fighter.y));
+            
+            // Apply position to DOM (procedural animation)
+            fighter.element.style.left = fighter.x + 'px';
+            fighter.element.style.top = (fighter.y + fighter.hoverOffset) + 'px';
+            fighter.element.style.transform = fighter.side < 0 ? 'scaleX(-1)' : 'none';
+            
+            // Procedural idle animations when not attacking
+            if (!fighter.attacking && !fighter.dodging) {
+                // Breathing animation on body
+                const breathe = 1 + Math.sin(gameTime * 3) * 0.03;
+                const body = fighter.element.querySelector('.body');
+                body.style.transform = `scaleY(${breathe})`;
+                
+                // Subtle arm sway
+                const armSway = Math.sin(gameTime * 2 + (fighterKey === 'fighter1' ? 0 : 1)) * 5;
+                const leftShoulder = fighter.element.querySelector('.shoulder-left .upper-arm');
+                const rightShoulder = fighter.element.querySelector('.shoulder-right .upper-arm');
+                
+                if (leftShoulder && !leftShoulder.style.animation) {
+                    leftShoulder.style.transform = `translateX(-50%) rotate(${armSway}deg)`;
+                }
+                if (rightShoulder && !rightShoulder.style.animation) {
+                    rightShoulder.style.transform = `translateX(-50%) rotate(${-armSway}deg)`;
+                }
+                
+                // Neutral facial expression
+                const mouth = fighter.element.querySelector('.mouth');
+                if (mouth) {
+                    mouth.style.borderRadius = '0 0 50% 50%';
+                    mouth.style.width = '12px';
+                }
+            }
+            
+            // Facial expressions based on state
+            const mouth = fighter.element.querySelector('.mouth');
+            const leftEye = fighter.element.querySelector('.eye-left');
+            const rightEye = fighter.element.querySelector('.eye-right');
+            
+            if (fighter.attacking) {
+                // Determined/yelling expression
+                if (mouth) {
+                    mouth.style.borderRadius = '50% 50% 50% 50%';
+                    mouth.style.width = '14px';
+                }
+            } else if (fighter.charging) {
+                // Intense/focused expression
+                if (leftEye && rightEye) {
+                    leftEye.style.transform = 'scaleY(0.7)';
+                    rightEye.style.transform = 'scaleY(0.7)';
+                }
+            } else {
+                // Reset eyes
+                if (leftEye && rightEye) {
+                    leftEye.style.transform = 'scaleY(1)';
+                    rightEye.style.transform = 'scaleY(1)';
+                }
+            }
+            
+            // Procedural walking animation when moving
+            if (!fighter.attacking && !fighter.dodging && isMoving && Math.abs(fighter.vx) > 0.5) {
+                const walkCycle = gameTime * 8;
+                
+                // Legs alternate
+                const leftLeg = fighter.element.querySelector('.hip-left .upper-leg');
+                const rightLeg = fighter.element.querySelector('.hip-right .upper-leg');
+                const leftKnee = fighter.element.querySelector('.hip-left .lower-leg');
+                const rightKnee = fighter.element.querySelector('.hip-right .lower-leg');
+                
+                if (leftLeg && !leftLeg.style.animation) {
+                    const leftAngle = Math.sin(walkCycle) * 25;
+                    const rightAngle = Math.sin(walkCycle + Math.PI) * 25;
+                    leftLeg.style.transform = `translateX(-50%) rotate(${leftAngle}deg)`;
+                    rightLeg.style.transform = `translateX(-50%) rotate(${rightAngle}deg)`;
+                    
+                    // Knees bend more when leg is forward
+                    const leftKneeAngle = Math.max(0, Math.sin(walkCycle) * -40);
+                    const rightKneeAngle = Math.max(0, Math.sin(walkCycle + Math.PI) * -40);
+                    leftKnee.style.transform = `translateX(-50%) rotate(${leftKneeAngle}deg)`;
+                    rightKnee.style.transform = `translateX(-50%) rotate(${rightKneeAngle}deg)`;
+                }
+                
+                // Arms swing opposite to legs for natural walking
+                const leftArmAngle = Math.sin(walkCycle + Math.PI) * 15;
+                const rightArmAngle = Math.sin(walkCycle) * 15;
+                const leftShoulder = fighter.element.querySelector('.shoulder-left .upper-arm');
+                const rightShoulder = fighter.element.querySelector('.shoulder-right .upper-arm');
+                if (leftShoulder && !leftShoulder.style.animation) {
+                    leftShoulder.style.transform = `translateX(-50%) rotate(${leftArmAngle}deg)`;
+                    rightShoulder.style.transform = `translateX(-50%) rotate(${rightArmAngle}deg)`;
+                }
+            }
+            
+            // Update aura when charging
+            if (fighter.charging) {
+                const auraPulse = 0.7 + Math.sin(gameTime * 10) * 0.3;
+                fighter.aura.style.opacity = auraPulse;
+                spawnParticles(fighter.x, fighter.y, fighter.color, 2);
+            }
+            
+            // Update energy bar display
+            if (fighterKey === 'fighter1') {
+                energy1El.style.width = fighter.energy + '%';
+            } else {
+                energy2El.style.width = fighter.energy + '%';
+            }
+        }
+        
+        // ===== MAIN ANIMATION LOOP =====
+        
+        function gameLoop(currentTime) {
+            const dt = Math.min((currentTime - lastTime) / 1000, 0.1); // Delta time in seconds
+            lastTime = currentTime;
+            gameTime += dt;
+            
+            // Update particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                if (!particles[i].update(dt)) {
+                    particles[i].destroy();
+                    particles.splice(i, 1);
+                }
+            }
+            
+            // Update fighters
+            updateFighter('fighter1', dt);
+            updateFighter('fighter2', dt);
+            
+            // Handle player input
+            if (gameTime > 2) {
+                handlePlayerInput('fighter1', 1);
+                handlePlayerInput('fighter2', 2);
+            }
+            
+            // Update timer display
+            const timeRemaining = Math.max(0, Math.ceil(60 - gameTime));
+            timerEl.textContent = timeRemaining;
+            if (timeRemaining <= 10) {
+                timerEl.style.color = '#ff5252';
+            } else {
+                timerEl.style.color = 'white';
+            }
+            
+            // Check for winner - first to 20 points or after 60 seconds
+            const f1Score = fighterState.fighter1.score;
+            const f2Score = fighterState.fighter2.score;
+            
+            if (!gameOver && (f1Score >= 20 || f2Score >= 20 || gameTime > 60)) {
+                gameOver = true;
+                
+                const winner = f1Score > f2Score ? 'PLAYER 1 WINS!' : f2Score > f1Score ? 'PLAYER 2 WINS!' : 'DRAW!';
+                const winColor = f1Score > f2Score ? '#2196f3' : f2Score > f1Score ? '#f44336' : '#ffeb3b';
+                
+                fightText.textContent = winner;
+                fightText.style.color = winColor;
+                fightText.style.animation = 'fight-intro 3s ease-out';
+                fightText.style.opacity = '1';
+                
+                // Reset after showing winner
+                setTimeout(() => {
+                    gameOver = false;
+                    fightText.style.opacity = '0';
+                    gameTime = 0;
+                    combo = 0;
+                    lastAttacker = null;
+                    fighterState.fighter1.score = 0;
+                    fighterState.fighter2.score = 0;
+                    fighterState.fighter1.energy = 100;
+                    fighterState.fighter2.energy = 100;
+                    fighterState.fighter1.x = window.innerWidth * 0.2;
+                    fighterState.fighter1.y = window.innerHeight * 0.4;
+                    fighterState.fighter2.x = window.innerWidth * 0.8;
+                    fighterState.fighter2.y = window.innerHeight * 0.4;
+                    fighterState.fighter1.targetX = window.innerWidth * 0.2;
+                    fighterState.fighter1.targetY = window.innerHeight * 0.4;
+                    fighterState.fighter2.targetX = window.innerWidth * 0.8;
+                    fighterState.fighter2.targetY = window.innerHeight * 0.4;
+                    fighterState.fighter1.vx = 0;
+                    fighterState.fighter1.vy = 0;
+                    fighterState.fighter2.vx = 0;
+                    fighterState.fighter2.vy = 0;
+                    score1El.textContent = '0';
+                    score2El.textContent = '0';
+                    fightText.textContent = 'FIGHT!';
+                    fightText.style.animation = 'fight-intro 2s ease-out';
+                }, 4000);
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Start the procedural animation loop
+        requestAnimationFrame(gameLoop);
+    </script>
+</body>
+</html>
